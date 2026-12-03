@@ -55,6 +55,21 @@ This writes `CallBoard.abi.json` and `CallBoard.bytecode.txt`.
 - Calls record prices as supplied by the caller. The board makes track records transparent; it does not verify that a supplied price matches a market price at that moment.
 - Past calls are historical records, not financial advice.
 
+## Documentation
+
+- [User journey](docs/user-journey.md) — how a call, a vote, a duel, and a badge claim flow from wallet to chain, including the agent execution flow.
+- [Architecture](docs/architecture.md) — components, data flow, and the trust model.
+- [Design decisions](docs/design-decisions.md) — the problem, the solution, the trade-offs, and the honest limitations.
+- [Roadmap and adoption](docs/roadmap.md) — what comes next and how the board grows.
+
+## Dependencies
+
+- [Solidity](https://soliditylang.org) 0.8.28 via the `solc` npm package (see `compile.js`).
+- [ethers.js](https://ethers.org) v6 in the web UI for contract reads and wallet transactions.
+- [Chainlink](https://chain.link) BTC/USD and ETH/USD price feeds on BNB Smart Chain for duel settlement.
+- [DexScreener](https://dexscreener.com) public API for display-only reference prices in the web UI.
+- The official Binance Agent ID contract (SPACE ID) for the `balanceOf` gate. No other external contracts are called.
+
 ## License
 
 MIT
