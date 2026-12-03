@@ -1,0 +1,1 @@
+{"dependencies":{"solc":"^0.8.28"},"description":"On-chain token call board on BNB Smart Chain, gated by Binance Agent ID. Calls are public and resolvable with on-chain PnL.","license":"MIT","name":"agentcallboard","scripts":{"compile":"node compile.js"},"version":"1.0.0"}
