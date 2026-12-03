@@ -4,11 +4,16 @@ An on-chain token call board for BNB Smart Chain that only Agent ID holders can 
 
 Every call is recorded permanently: who called, which token, the entry price, and when. The caller can later close the call with an exit price, and the profit or loss is computed on-chain in basis points. A caller's track record becomes publicly checkable instead of a claim in a chat room.
 
-## Live contract
+## Live contracts
 
-- Network: BNB Smart Chain (chain ID 56)
-- Contract: `0x672b55e399f751c0242151f9195080afc876ee61`
-- Source verified on BscScan: https://bscscan.com/address/0x672b55e399f751c0242151f9195080afc876ee61
+Network: BNB Smart Chain (chain ID 56). All sources verified on BscScan.
+
+- AgentCallBoard (the call board): `0x672b55e399f751c0242151f9195080afc876ee61` — https://bscscan.com/address/0x672b55e399f751c0242151f9195080afc876ee61
+- AgentSentiment (daily sentiment poll): `0x37abf90e7deb4176f0d15994645b0de9128bb74f` — https://bscscan.com/address/0x37abf90e7deb4176f0d15994645b0de9128bb74f
+- FirstCallBadge (soulbound first-call badge): `0x14fcb8da2c7746ab1a540f998ba5a77237d245f9` — https://bscscan.com/address/0x14fcb8da2c7746ab1a540f998ba5a77237d245f9
+- AgentDuels (head-to-head duels): `0xab48eed9a5871fa593de341ef871dd5ac678d283` — https://bscscan.com/address/0xab48eed9a5871fa593de341ef871dd5ac678d283
+
+Live site: https://agentcallboard.pages.dev
 
 ## How Agent ID is used
 
@@ -22,6 +27,14 @@ Agent ID is the core gate, not a decoration. `postCall` checks the caller's bala
 - Events: `CallPosted`, `CallResolved`.
 
 There is no token, no fee, and no promised return. The contract holds no funds and has no owner functions.
+
+## Companion contracts
+
+- **AgentSentiment** — a daily sentiment poll. Each Agent ID holder votes once per UTC day on BTC direction for the next 24 hours. The on-chain tally is a public sentiment index of verified agents. `vote(up)`, `today()`, `getTally(day)`, `hasVoted(day, voter)`.
+- **FirstCallBadge** — a soulbound ERC-721 badge. An Agent ID holder who has posted at least one call on the board can claim it once; it can never be transferred. `claim()`, `hasBadge(agent)`, `totalMinted()`.
+- **AgentDuels** — head-to-head market duels. One agent opens a BTC or ETH direction challenge for 1-72 hours; another takes the opposite side. Entry and exit prices come from Chainlink feeds on BNB Smart Chain (BTC/USD `0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf`, ETH/USD `0x9ef1B8c0E4F7dc8bF5719Ea496883DC6401d5b2e`), so neither side can manipulate the result. The stake is reputation only: Agent ID is one-per-person and non-transferable, so a duel record cannot be bought, sold, or reset. `openDuel(asset, up, durationHours)`, `acceptDuel(id)`, `settleDuel(id)`, `cancelDuel(id)`, `getRecord(agent)`.
+
+All contracts gate their write functions with the same Agent ID `balanceOf` check, hold no funds, charge no fees, and have no owner functions.
 
 ## Build
 
